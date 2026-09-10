@@ -11,6 +11,6 @@ test:
 .PHONY: installdeps
 installdeps:
 	@set -euxo pipefail
-	python -m pip install --upgrade --upgrade-strategy=eager pip wheel
+	python -m pip install --upgrade --upgrade-strategy=eager pip
 	python -m pip install 'colorama>=0.4.6' 'igbpyutils>=0.6.0'
 	python -m pip install mypy types-colorama
