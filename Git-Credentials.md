@@ -1,5 +1,5 @@
-Haukes's Notes on Git Credential Management
-===========================================
+Hauke's Notes on Git Credential Management
+==========================================
 
 *Note* that on Windows, the Git installer takes care of this.
 
