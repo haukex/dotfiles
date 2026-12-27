@@ -1,32 +1,19 @@
-// https://aka.ms/devcontainer.json
-{
-    // https://github.com/devcontainers/templates/tree/main/src/python
-    "image": "mcr.microsoft.com/devcontainers/python:3.9-bookworm",
-
-    // https://containers.dev/features
+{   // https://aka.ms/devcontainer.json
+    // This file is based on https://github.com/haukex/my-py-template/blob/main/.devcontainer/devcontainer.json
+    /* We want to develop on the lowest version of Python this project supports, since
+     * backwards compatibility issues come up more often than forward compatibility. */
+    // https://github.com/devcontainers/images/tree/main/src/python
+    "image": "mcr.microsoft.com/devcontainers/python:3.11-trixie",
     "features": {
-        "ghcr.io/haukex/devcontainer-features/perl:1": {},
+        /* `features/common-utils` is already in the python image; it's missing non-free
+         * packages, but that's only manpages-posix and manpages-posix-dev. */
+        // Only `nvm` is installed in the python image, so install node:
+        "ghcr.io/devcontainers/features/node:2": {},
+        // "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+        // "ghcr.io/haukex/devcontainer-features/perl:1": {},
         "ghcr.io/lukewiwa/features/shellcheck:0": {},
         "ghcr.io/guiyomh/features/vim:0": {}
     },
-
-    "postCreateCommand": ".devcontainer/initialize.sh",
-
-    "customizations": {
-        "vscode": {
-            "settings": {
-                "workbench.startupEditor": "none",
-                "terminal.integrated.defaultProfile.linux": "bash (login)",
-                "terminal.integrated.profiles.linux": {
-                    // this is needed so .profile gets executed, adding ~/bin to PATH
-                    "bash (login)": {
-                        "icon": "terminal-bash",
-                        "path": "bash",
-                        "args": ["-l"]
-                    }
-                }
-            }
-        }
-    }
+    "postCreateCommand": ".devcontainer/initialize.sh"
 }
 /* vim: set filetype=javascript ts=4 sw=4 expandtab : */

@@ -1,16 +1,4 @@
 
-SHELL = /bin/bash
-.ONESHELL:  # each recipe is executed as a single script
-
 .PHONY: test
 test:
-	@set -euxo pipefail
-	mypy ./*.py
-	shellcheck ./*.sh
-
-.PHONY: installdeps
-installdeps:
-	@set -euxo pipefail
-	python -m pip install --upgrade --upgrade-strategy=eager pip
-	python -m pip install 'colorama>=0.4.6' 'igbpyutils>=0.6.0'
-	python -m pip install mypy types-colorama
+	shellcheck ./*.sh .bash_aliases win_git_bash.profile win.bash_profile win.bashrc .devcontainer/initialize.sh
