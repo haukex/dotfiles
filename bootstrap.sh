@@ -18,6 +18,7 @@ trap 'fallback' ERR
 for WHAT in git-prompt.sh git-completion.bash; do
 	test -e ~/".$WHAT" || curl -LsSfo ~/".$WHAT" "https://raw.githubusercontent.com/git/git/master/contrib/completion/$WHAT"
 	#TODO: On Windows, this creates .bashrc, causing haukex-dotfiles-apply to not apply win.bashrc
+	# Also, we should guard this with `test -f`, as win.bashrc now does
 	grep -q "^source \~/\.$WHAT\$" ~/.bashrc || echo "source ~/.$WHAT" >>~/.bashrc
 done
 
