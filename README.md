@@ -11,12 +11,12 @@ Bootstrapping
 
 On a fresh Ubuntu install, for example:
 - `sudo apt install curl git python-is-python3 python3-pip python3-pygments cpanminus liblocal-lib-perl libio-socket-ssl-perl perl-doc`
+- `perl -Mlocal::lib | tee -a ~/.profile`
 - `mkdir -vp ~/code`
 - `git clone https://github.com/haukex/dotfiles.git ~/code/dotfiles`
 - `~/code/dotfiles/bootstrap.sh` (note Python 3.11+ is required)
 	- Note this installs the various <https://github.com/haukex/tools> CLI tools too
 - `grep -qxF '~/code/dotfiles' ~/.git-mysync || echo '~/code/dotfiles' >>~/.git-mysync`
-- `perl -Mlocal::lib | tee -a ~/.profile`
 
 
 Notes on `.bashrc` and `.profile`
